@@ -62,7 +62,7 @@ class AllOfTest(MatcherTest):
 
     def testHasAReadableDescription(self):
         self.assert_description(
-            "('good' and 'bad' and 'ugly')",
+            "(a value equal to 'good' and a value equal to 'bad' and a value equal to 'ugly')",
             all_of(equal_to("good"), equal_to("bad"), equal_to("ugly")),
         )
 
@@ -71,17 +71,17 @@ class AllOfTest(MatcherTest):
 
     def testMismatchDescriptionDescribesFirstFailingMatch(self):
         self.assert_mismatch_description(
-            "'good' was 'bad'", all_of(equal_to("bad"), equal_to("good")), "bad"
+            "a value equal to 'good' was 'bad'", all_of(equal_to("bad"), equal_to("good")), "bad"
         )
 
     def testDescribeMismatch(self):
         self.assert_describe_mismatch(
-            "'good' was 'bad'", all_of(equal_to("bad"), equal_to("good")), "bad"
+            "a value equal to 'good' was 'bad'", all_of(equal_to("bad"), equal_to("good")), "bad"
         )
 
     def testMismatchDescriptionOptionallyDescribesMultipleFailingMatches(self):
         self.assert_mismatch_description(
-            "'bad' was 'indifferent' and 'good' was 'indifferent'",
+            "a value equal to 'bad' was 'indifferent' and a value equal to 'good' was 'indifferent'",
             AllOf(
                 equal_to("bad"),
                 equal_to("indifferent"),
