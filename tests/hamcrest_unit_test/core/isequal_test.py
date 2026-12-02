@@ -6,7 +6,8 @@ if __name__ == "__main__":
 
 import unittest
 
-from hamcrest.core.core.isequal import equal_to
+from hamcrest import any_of, equal_to, greater_than
+from hamcrest.core.core.isequal import IsEqual
 from hamcrest_unit_test.matcher_test import MatcherTest
 
 __author__ = "Jon Reid"
@@ -44,11 +45,25 @@ class IsEqualTest(MatcherTest):
             def __str__(self):
                 return argument_description
 
-        self.assert_description("<ARGUMENT DESCRIPTION>", equal_to(Argument()))
+        self.assert_description("a value equal to <ARGUMENT DESCRIPTION>", equal_to(Argument()))
+
+    def testDescribesEqualityInsideACompoundMatcher(self):
+        self.assert_description(
+            "(a value equal to <3> or a value greater than <4>)",
+            any_of(equal_to(3), greater_than(4)),
+        )
+        self.assert_description("(<3> or a value greater than <4>)", any_of(3, greater_than(4)))
+
+    def testDescribesAnInstanceRestoredFromItsOriginalState(self):
+        matcher = IsEqual.__new__(IsEqual)
+        matcher.object = 3
+        self.assert_description("<3>", matcher)
 
     def testReturnsAnObviousDescriptionIfCreatedWithANestedMatcherByMistake(self):
         inner_matcher = equal_to("NestedMatcher")
-        self.assert_description("<'NestedMatcher'>", equal_to(inner_matcher))
+        self.assert_description(
+            "a value equal to <a value equal to 'NestedMatcher'>", equal_to(inner_matcher)
+        )
 
     def testSuccessfulMatchDoesNotGenerateMismatchDescription(self):
         self.assert_no_mismatch_description(equal_to("hi"), "hi")

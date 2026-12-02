@@ -19,7 +19,7 @@ class IsTest(MatcherTest):
         self.assert_does_not_match("should not match", is_(equal_to(False)), True)
 
     def testDescriptionShouldPassThrough(self):
-        self.assert_description("<True>", is_(equal_to(True)))
+        self.assert_description("a value equal to <True>", is_(equal_to(True)))
 
     def testProvidesConvenientShortcutForIsEqualTo(self):
         self.assert_matches("should match", is_("A"), "A")

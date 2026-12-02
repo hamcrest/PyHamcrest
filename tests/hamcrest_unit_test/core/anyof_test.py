@@ -51,7 +51,7 @@ class AnyOfTest(MatcherTest):
 
     def testHasAReadableDescription(self):
         self.assert_description(
-            "('good' or 'bad' or 'ugly')",
+            "(a value equal to 'good' or a value equal to 'bad' or a value equal to 'ugly')",
             any_of(equal_to("good"), equal_to("bad"), equal_to("ugly")),
         )
 
