@@ -23,7 +23,7 @@ class AssertThatTest(unittest.TestCase):
         expected = "EXPECTED"
         actual = "ACTUAL"
 
-        expectedMessage = "\nExpected: 'EXPECTED'\n     but: was 'ACTUAL'\n"
+        expectedMessage = "\nExpected: a value equal to 'EXPECTED'\n     but: was 'ACTUAL'\n"
 
         with self.assertRaises(AssertionError) as e:
             assert_that(actual, equal_to(expected))
@@ -34,7 +34,7 @@ class AssertThatTest(unittest.TestCase):
         expected = "EXPECTED"
         actual = "ACTUAL"
 
-        expectedMessage = "REASON\nExpected: 'EXPECTED'\n     but: was 'ACTUAL'\n"
+        expectedMessage = "REASON\nExpected: a value equal to 'EXPECTED'\n     but: was 'ACTUAL'\n"
 
         with self.assertRaises(AssertionError) as e:
             assert_that(actual, equal_to(expected), "REASON")
