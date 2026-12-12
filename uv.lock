@@ -1832,11 +1832,11 @@ wheels = [
 
 [[package]]
 name = "types-mock"
-version = "5.2.0.20260518"
+version = "5.2.0.20261122"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ec/a4/26595e2a9407752c2e3cd5b17d7884db847e39834a2575cf15b5c3b19a27/types_mock-5.2.0.20260518.tar.gz", hash = "sha256:49af9c18aac4caa90e0e1e8437e2160cd8b3f126053dae6453d65b393590fcf9", size = 11577, upload-time = "2026-05-18T06:02:42.607Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5b/32/3f34f03d9309c85676f3b919a6c4912d11c8b62e97102641e0e5898be471/types_mock-5.2.0.20261122.tar.gz", hash = "sha256:c20a51c143181444b5f415d0648de8774e0ab0ac217c42dc9cf4c6ca6f11333d", size = 11739, upload-time = "2026-11-22T09:00:14.322Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/d6/da3bf7cc26ebe587e8c50a505d302f5755840fc24fbbd704b770c43b764b/types_mock-5.2.0.20260518-py3-none-any.whl", hash = "sha256:3c511875b6f37d30c70add3e72265d1c21202b8544751361e3ca94f7a757a03d", size = 10459, upload-time = "2026-05-18T06:02:41.224Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/9c/db301af96ae6d287411dc4462931734c3a9500bbfe146a0ebb3b92bf99cc/types_mock-5.2.0.20261122-py3-none-any.whl", hash = "sha256:c8d6c94a5ce72704c1d443eadd08a694b671fd74d869a0812d127ff2c3e71f5d", size = 10509, upload-time = "2026-11-22T09:00:13.467Z" },
 ]
 
 [[package]]
