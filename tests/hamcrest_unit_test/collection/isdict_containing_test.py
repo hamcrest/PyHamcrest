@@ -1,7 +1,7 @@
 import unittest
 
-from hamcrest import starts_with
-from hamcrest.core.core.isequal import equal_to
+from hamcrest import not_, starts_with
+from hamcrest.core.core.isequal import IsEqual, equal_to
 from hamcrest.library.collection.isdict_containing import has_entry
 from hamcrest_unit_test.matcher_test import (
     MatcherTest,
@@ -56,6 +56,14 @@ class IsDictContainingTest(MatcherTest):
 
     def test_describe_match(self):
         assert_match_description("value for 'a' was <1>", has_entry("a", 1), {"a": 1, "b": 2})
+
+    def test_negated_entry_uses_value_match_description(self):
+        class DescribedEquality(IsEqual):
+            def describe_match(self, item, match_description):
+                match_description.append_text("matched ").append_description_of(item)
+
+        matcher = not_(has_entry("a", DescribedEquality(1)))
+        assert_mismatch_description("but value for 'a' matched <1>", matcher, {"a": 1})
 
 
 if __name__ == "__main__":
