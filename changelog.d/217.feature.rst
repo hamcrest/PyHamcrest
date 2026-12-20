@@ -1,0 +1,1 @@
+Made explicitly constructed ``equal_to`` matchers describe the equality comparison, including inside composite matchers.

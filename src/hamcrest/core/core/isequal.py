@@ -10,13 +10,19 @@ __license__ = "BSD, see License.txt"
 
 
 class IsEqual(BaseMatcher[Any]):
-    def __init__(self, equals: Any) -> None:
+    # Matchers pickled before equality was described explicitly stored only the object.
+    _describe_equality = False
+
+    def __init__(self, equals: Any, *, describe_equality: bool = True) -> None:
         self.object = equals
+        self._describe_equality = describe_equality
 
     def _matches(self, item: Any) -> bool:
         return item == self.object
 
     def describe_to(self, description: Description) -> None:
+        if self._describe_equality:
+            description.append_text("a value equal to ")
         nested_matcher = isinstance(self.object, Matcher)
         if nested_matcher:
             description.append_text("<")
