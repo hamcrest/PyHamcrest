@@ -48,7 +48,7 @@ class IsDictContaining(BaseMatcher[Mapping[K, V]]):
         if len(key_matches) == 1:
             key, value = key_matches.popitem()
             match_description.append_text("value for ").append_description_of(key).append_text(" ")
-            self.value_matcher.describe_mismatch(value, match_description)
+            self.value_matcher.describe_match(value, match_description)
         else:
             super().describe_match(item, match_description)
 
