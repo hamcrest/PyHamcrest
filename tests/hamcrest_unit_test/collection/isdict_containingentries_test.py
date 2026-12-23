@@ -86,6 +86,56 @@ class IsDictContainingEntriesTest(MatcherTest):
             "a dictionary containing {'a': <1>, 'b': <2>}", has_entries("a", 1, "b", 2)
         )
 
+    def testDescriptionSortsComparableKeys(self):
+        self.assert_description(
+            "a dictionary containing {'a': <1>, 'b': <2>}", has_entries("b", 2, "a", 1)
+        )
+
+    def testMatchesDictionaryWithUnsortableKeys(self):
+        from dataclasses import dataclass
+        from enum import Enum
+
+        class Kind(Enum):
+            SIMULATION = 1
+            POST_PROCESS = 2
+
+        @dataclass(frozen=True)
+        class Key:
+            name: str
+            kind: Kind
+
+        sim = Key("sim_sweep_v", Kind.SIMULATION)
+        post = Key("pp_sweep_v", Kind.POST_PROCESS)
+        target = {sim: ("sim_signal_x", "sim_signal_y"), post: ("pp_signal_x",)}
+        self.assert_matches(
+            "has unsortable keys",
+            has_entries(
+                {
+                    sim: equal_to(("sim_signal_x", "sim_signal_y")),
+                    post: equal_to(("pp_signal_x",)),
+                }
+            ),
+            target,
+        )
+        self.assert_does_not_match(
+            "wrong value for unsortable key",
+            has_entries({sim: equal_to(("other",)), post: equal_to(("pp_signal_x",))}),
+            target,
+        )
+
+    def testMatchesDictionaryWithMixedTypeKeys(self):
+        target = {1: "one", "a": 2}
+        self.assert_matches(
+            "has mixed-type keys",
+            has_entries({1: equal_to("one"), "a": equal_to(2)}),
+            target,
+        )
+        self.assert_does_not_match(
+            "no mixed-type key",
+            has_entries({1: equal_to("one"), "b": equal_to(2)}),
+            target,
+        )
+
     def testSuccessfulMatchDoesNotGenerateMismatchDescription(self):
         self.assert_no_mismatch_description(has_entries("a", 1), {"a": 1})
 

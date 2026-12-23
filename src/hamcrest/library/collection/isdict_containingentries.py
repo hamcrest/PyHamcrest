@@ -15,7 +15,14 @@ V = TypeVar("V")
 
 class IsDictContainingEntries(BaseMatcher[Mapping[K, V]]):
     def __init__(self, value_matchers) -> None:
-        self.value_matchers = sorted(value_matchers.items())
+        items = list(value_matchers.items())
+        try:
+            self.value_matchers = sorted(items)
+        except TypeError:
+            # Keys only need to be hashable, not sortable (for example
+            # frozen dataclass instances or mixed-type keys). Keep the
+            # order they were given in when they cannot be sorted.
+            self.value_matchers = items
 
     def _not_a_dictionary(
         self, item: Mapping[K, V], mismatch_description: Optional[Description]

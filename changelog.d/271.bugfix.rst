@@ -1,0 +1,2 @@
+Fixed ``has_entries`` raising ``TypeError`` for dictionary keys that
+cannot be sorted, such as frozen dataclass instances or mixed-type keys.
