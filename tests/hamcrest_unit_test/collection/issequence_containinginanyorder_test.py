@@ -1,6 +1,6 @@
 import unittest
 
-from hamcrest import greater_than
+from hamcrest import anything, greater_than
 from hamcrest.core.core.isequal import equal_to
 from hamcrest.library.collection.issequence_containinginanyorder import contains_inanyorder
 from hamcrest_unit_test.matcher_test import MatcherTest
@@ -83,6 +83,19 @@ class IsSequenceContainingInAnyOrderBase(object):
         matcher.matches(self._sequence(3, 1))
         self.assert_describe_mismatch(
             "no item matches: <2> in [<3>, <1>]", matcher, self._sequence(3, 1)
+        )
+
+    def testMatchesWhenGreedyAssignmentWouldFail(self):
+        # anything() also matches 1, but 1 must be left for equal_to(1)
+        self.assert_matches(
+            "Overlapping matchers",
+            contains_inanyorder(anything(), equal_to(1)),
+            self._sequence(1, 2),
+        )
+        self.assert_matches(
+            "Overlapping matchers, longer",
+            contains_inanyorder(anything(), anything(), equal_to(1)),
+            self._sequence(1, 2, 3),
         )
 
     def testIncomparableTypes(self):

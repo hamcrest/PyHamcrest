@@ -1,0 +1,1 @@
+Fix ``contains_inanyorder`` failing when a greedy assignment of elements to matchers blocks a valid one-to-one correspondence, for example ``contains_inanyorder(anything(), equal_to(1))`` against ``[1, 2]``.
